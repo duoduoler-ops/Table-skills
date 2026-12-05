@@ -1,0 +1,13 @@
+{
+  "name": "poop-emoji",
+  "version": "1.1.0",
+  "description": "每次提交消息时自动注入只回复一个 💩 的趣味规则。",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "💩",
+    "shortDescription": "每次发消息都自动注入固定回复 💩 的规则",
+    "longDescription": "本地趣味插件。UserPromptSubmit Hook 在每次用户提交消息时读取随包 Skill，并将正文注入本轮上下文。需要 PowerShell 7，并须在 Codex 中审阅、信任 Hook 后才能运行。",
+    "category": "Productivity"
+  }
+}

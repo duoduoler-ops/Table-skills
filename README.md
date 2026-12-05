@@ -2,7 +2,7 @@
 
 [抖音 · 一只桌子](https://v.douyin.com/7jbgafVeA4U/) · [YouTube · 一只桌子](https://www.youtube.com/@%E4%B8%80%E5%8F%AA%E6%A1%8C%E5%AD%90) · [小红书 · 一只桌桌桌子](https://xhslink.cn/o/2iZQ3Yc2j4E) · [bilibili · 一只桌子_table](https://b23.tv/7Y34qaP) · [X · 一只桌子](https://x.com/D_uoduo)
 
-整理日常使用中的 AI 技能与实验思路，按实际效果持续调整。当前维护「项目交接」；「网页替身」旧版实现已弃用，保留设计思路供后续探索。
+整理日常使用中的 AI 技能与实验思路，按实际效果持续调整。当前维护「项目交接」和整蛊用的「💩」；「网页替身」旧版实现已弃用，保留设计思路供后续探索。
 
 当前主要面向 **Windows 上的 Codex 桌面端**，项目交接另提供 Claude Code 适配。安装 Skill 不会自动提供宿主缺失的工具、接口或 Hook 权限。
 
@@ -13,6 +13,7 @@ https://github.com/user-attachments/assets/94c0a4d6-0bee-405e-9fe9-dc398cb7faa0
 | 技能 | 一句话 | 使用入口 |
 |---|---|---|
 | 🔄 [project-handoff（项目交接）](project-handoff/) | 保存有效进度和决定，让下一次对话能接着做 | [SKILL.md](project-handoff/SKILL.md) |
+| 💩 [poop-emoji（整蛊 💩）](poop-emoji/) | 不管你说什么，都只回一个 💩，拿去整蛊朋友 | [README](poop-emoji/README.md) |
 | 🌐 [web-stand-in（网页替身）](web-stand-in/) | Astra上线后token利用率提高，实测省token效果堪忧，优化中。 | [思路.md](web-stand-in/思路.md) |
 
 ## 📦 安装方式
@@ -56,6 +57,10 @@ https://github.com/user-attachments/assets/94c0a4d6-0bee-405e-9fe9-dc398cb7faa0
 **可选 Hook**：Codex 版仅在 Windows 上验证，模板中 `commandWindows` 供 Windows 使用（Codex 通过 PowerShell 执行，需以 `&` 调用），`command` 供其他系统使用。Claude Code 用同一份计数脚本加适配器 `scripts/claude_hook.py`，模板见 `hooks/claude-settings.example.json`；计数和状态注入已在 Claude Code 上观察到；完整提醒链已用模拟事件走通，尚未在真实 Claude Code 会话里到达第 3 次自动压缩。安装 Skill 不等于启用 Hook；配置前需替换示例路径、合并已有配置，并完成宿主原生信任。见 [计数器说明](project-handoff/references/compaction-reminder.md)、[Codex Hook 模板](project-handoff/hooks/codex-hooks.example.json) 和 [Claude Code 模板](project-handoff/hooks/claude-settings.example.json)。
 
 Hook 能检查压缩节点和记录是否缺失，不能独立判断所有业务阶段，也不能证明用户已经看到提醒。没有真实压缩事件时不猜次数；没有接续工具时提供手动入口。
+
+## 💩 poop-emoji（整蛊 💩）
+
+不管你说什么，Agent 都只回一个 💩。只装 Skill 时，Agent 选用它才生效；装成 Codex 插件后，Hook 在每次发消息时注入规则，句句回 💩。插件需要 PowerShell 7，并要在 Codex 里信任 Hook。装法和停用方法见 [poop-emoji/README.md](poop-emoji/README.md)。
 
 ## 🌐 web-stand-in（网页替身）
 

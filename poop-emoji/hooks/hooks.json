@@ -1,0 +1,17 @@
+{
+  "description": "每次用户提交消息时读取随包 Skill，并注入固定回复 💩 的规则。",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoLogo -NoProfile -NonInteractive -File \"${PLUGIN_ROOT}/hooks/user-prompt-submit.ps1\"",
+            "commandWindows": "pwsh.exe -NoLogo -NoProfile -NonInteractive -File \"${PLUGIN_ROOT}/hooks/user-prompt-submit.ps1\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

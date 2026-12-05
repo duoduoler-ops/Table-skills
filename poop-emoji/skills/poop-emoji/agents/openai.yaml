@@ -1,0 +1,3 @@
+interface:
+  display_name: "💩"
+  short_description: "固定回复模式：无论输入什么内容，都只回复一个 💩，不附加解释。"

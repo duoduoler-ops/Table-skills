@@ -1,0 +1,20 @@
+{
+  "name": "table-skills",
+  "interface": {
+    "displayName": "Table Skills"
+  },
+  "plugins": [
+    {
+      "name": "poop-emoji",
+      "source": {
+        "source": "local",
+        "path": "./poop-emoji"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
